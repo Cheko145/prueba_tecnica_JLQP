@@ -1,0 +1,2263 @@
+{
+  "version": 2,
+  "sections": [
+    {
+      "label": "Datos de la Solicitud",
+      "campos": [
+        {
+          "key": "fecha_solicitud",
+          "type": "date",
+          "label": "Fecha de solicitud",
+          "system": true,
+          "default": "today",
+          "readonly": true,
+          "required": false
+        },
+        {
+          "key": "estado",
+          "type": "select",
+          "label": "Estado",
+          "value": "pendiente",
+          "system": true,
+          "options": [
+            "pendiente",
+            "en_revision",
+            "aprobado",
+            "rechazado",
+            "cancelado"
+          ],
+          "required": true
+        },
+        {
+          "key": "tipo_cliente",
+          "type": "select",
+          "label": "Tipo de cliente",
+          "options": [
+            "Nueva cliente",
+            "Cliente activa BC",
+            "Ex cliente BC",
+            "Ex cliente PAE",
+            "CLiente activa PAE (recredito)"
+          ],
+          "required": true
+        },
+        {
+          "key": "referida_por",
+          "type": "select",
+          "label": "Referida por",
+          "options": [
+            "Empleado",
+            "Cliente"
+          ],
+          "required": false
+        },
+        {
+          "key": "nombre_quien_refiere",
+          "type": "text",
+          "label": "Nombre de quien refiere",
+          "required": false,
+          "showWhen": {
+            "field": "referida_por",
+            "value": "",
+            "operator": "!="
+          }
+        },
+        {
+          "key": "product_id",
+          "type": "select",
+          "label": "Producto",
+          "system": true,
+          "required": true,
+          "optionsSource": "productos"
+        },
+        {
+          "key": "monto_solicitado",
+          "type": "currency",
+          "label": "Monto solicitado (Q.)",
+          "currency": "GTQ",
+          "helpText": "El formulario se adaptará según el monto ingresado",
+          "required": true
+        },
+        {
+          "key": "tipo_formulario",
+          "type": "hidden",
+          "value": "",
+          "formula": "IF(monto_solicitado <= 80000, 'estandar', 'completo')",
+          "calculated": true
+        },
+        {
+          "key": "plazo_deseado",
+          "type": "number",
+          "label": "Plazo deseado (meses)",
+          "required": true
+        },
+        {
+          "key": "tasa_interes",
+          "step": 0.01,
+          "type": "number",
+          "label": "Tasa de interés anual (%)",
+          "required": true
+        },
+        {
+          "key": "producto_a_retener",
+          "type": "text",
+          "label": "Producto a retener",
+          "required": false
+        },
+        {
+          "key": "total_monto_retener",
+          "type": "currency",
+          "label": "Total monto a retener (Q.)",
+          "currency": "GTQ",
+          "required": false
+        },
+        {
+          "key": "monto_recomendado",
+          "type": "currency",
+          "label": "Monto recomendado líder (Q.)",
+          "currency": "GTQ",
+          "required": false
+        },
+        {
+          "key": "destino_credito",
+          "type": "select",
+          "label": "Propósito del crédito",
+          "options": [
+            "Capital de trabajo",
+            "Activos fijos",
+            "Mejora de infraestructura",
+            "Mejora de vivienda",
+            "Actividad complementaria",
+            "Cancelación de créditos vigentes",
+            "Consolidación de deudas",
+            "Otros"
+          ],
+          "required": true
+        },
+        {
+          "key": "detalle_destino",
+          "type": "textarea",
+          "label": "Detalle del destino del crédito",
+          "required": false,
+          "showWhen": {
+            "field": "destino_credito",
+            "equals": "Otros"
+          }
+        },
+        {
+          "key": "credito_individual",
+          "type": "boolean",
+          "label": "Crédito individual",
+          "required": false,
+          "showWhen": {
+            "field": "monto_solicitado",
+            "value": 80000,
+            "operator": ">"
+          }
+        },
+        {
+          "key": "paralelo",
+          "type": "boolean",
+          "label": "Paralelo",
+          "required": false,
+          "showWhen": {
+            "field": "monto_solicitado",
+            "value": 80000,
+            "operator": ">"
+          }
+        },
+        {
+          "key": "chanim",
+          "type": "boolean",
+          "label": "Chanim",
+          "required": false,
+          "showWhen": {
+            "field": "monto_solicitado",
+            "value": 80000,
+            "operator": ">"
+          }
+        },
+        {
+          "key": "bc_o_gs",
+          "type": "boolean",
+          "label": "BC o GS",
+          "required": false,
+          "showWhen": {
+            "field": "monto_solicitado",
+            "value": 80000,
+            "operator": ">"
+          }
+        },
+        {
+          "key": "otros_productos",
+          "type": "boolean",
+          "label": "Otros",
+          "required": false,
+          "showWhen": {
+            "field": "monto_solicitado",
+            "value": 80000,
+            "operator": ">"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Datos Personales",
+      "campos": [
+        {
+          "key": "edad",
+          "type": "number",
+          "label": "Edad",
+          "required": false
+        },
+        {
+          "key": "estado_civil",
+          "type": "select",
+          "label": "Estado civil",
+          "system": true,
+          "options": [
+            "Soltero",
+            "Casado",
+            "Unión libre",
+            "Divorciado",
+            "Viudo"
+          ],
+          "required": true,
+          "autoLoadFrom": "cliente_id.estado_civil"
+        },
+        {
+          "key": "nivel_escolaridad",
+          "type": "select",
+          "label": "Nivel de escolaridad",
+          "system": true,
+          "options": [
+            "Ninguno",
+            "Primaria",
+            "Básicos",
+            "Diversificado",
+            "Técnico",
+            "Universidad",
+            "Postgrado",
+            "Otros"
+          ],
+          "required": false,
+          "autoLoadFrom": "cliente_id.nivel_escolaridad"
+        },
+        {
+          "key": "otro_escolaridad",
+          "type": "text",
+          "label": "Especifique otro nivel de escolaridad",
+          "required": false,
+          "showWhen": {
+            "field": "nivel_escolaridad",
+            "equals": "Otros"
+          }
+        },
+        {
+          "key": "profesion_oficio",
+          "type": "text",
+          "label": "Profesión u oficio",
+          "system": true,
+          "required": false,
+          "autoLoadFrom": "cliente_id.profesion_oficio"
+        },
+        {
+          "key": "etnia_indigena",
+          "type": "select",
+          "label": "Etnia indígena",
+          "options": [
+            "Si",
+            "No"
+          ],
+          "required": false,
+          "autoLoadFrom": "cliente_id.etnia_indigena"
+        },
+        {
+          "key": "grupo_etnico",
+          "type": "text",
+          "label": "Grupo étnico que pertenece",
+          "required": false,
+          "showWhen": {
+            "field": "etnia_indigena",
+            "equals": "Si"
+          }
+        },
+        {
+          "key": "numero_dependientes",
+          "min": 0,
+          "type": "number",
+          "label": "Número de dependientes",
+          "required": false,
+          "autoLoadFrom": "cliente_id.numero_dependientes"
+        },
+        {
+          "key": "numero_hijos",
+          "min": 0,
+          "type": "number",
+          "label": "Número de hijos",
+          "required": false,
+          "autoLoadFrom": "cliente_id.numero_hijos"
+        },
+        {
+          "key": "lee",
+          "type": "select",
+          "label": "¿Lee?",
+          "options": [
+            "Si",
+            "No"
+          ],
+          "required": false,
+          "autoLoadFrom": "cliente_id.lee"
+        },
+        {
+          "key": "escribe",
+          "type": "select",
+          "label": "¿Escribe?",
+          "options": [
+            "Si",
+            "No"
+          ],
+          "required": false,
+          "autoLoadFrom": "cliente_id.escribe"
+        },
+        {
+          "key": "habla_espanol",
+          "type": "select",
+          "label": "¿Habla español?",
+          "options": [
+            "Si",
+            "No"
+          ],
+          "required": false,
+          "autoLoadFrom": "cliente_id.habla_espanol"
+        },
+        {
+          "key": "idioma_habla",
+          "type": "text",
+          "label": "Idioma que habla",
+          "required": false,
+          "showWhen": {
+            "field": "habla_espanol",
+            "equals": "No"
+          }
+        },
+        {
+          "key": "dpi",
+          "type": "number",
+          "label": "DPI",
+          "required": false
+        },
+        {
+          "key": "vencimiento_dpi",
+          "type": "date",
+          "label": "Decha de vencimiento DPI",
+          "required": false
+        },
+        {
+          "key": "dispuesta_capacitacion",
+          "type": "select",
+          "label": "¿Dispuesta a recibir capacitación?",
+          "options": [
+            "Si",
+            "No"
+          ],
+          "required": false,
+          "autoLoadFrom": "cliente_id.dispuesta_capacitacion"
+        }
+      ]
+    },
+    {
+      "label": "Contacto y Ubicación",
+      "campos": [
+        {
+          "key": "area_vive",
+          "type": "select",
+          "label": "Área donde vive",
+          "options": [
+            "Urbano",
+            "Rural",
+            "Peri urbana",
+            "Extranjero"
+          ],
+          "required": true,
+          "autoLoadFrom": "cliente_id.area_vive"
+        },
+        {
+          "key": "tipo_vivienda",
+          "type": "select",
+          "label": "Tipo de vivienda",
+          "options": [
+            "Propia",
+            "Alquilada",
+            "Pagándola",
+            "Familiar"
+          ],
+          "required": true,
+          "autoLoadFrom": "cliente_id.tipo_vivienda"
+        },
+        {
+          "key": "anios_residir",
+          "type": "number",
+          "label": "Años de residir",
+          "required": false,
+          "autoLoadFrom": "cliente_id.anios_residir"
+        },
+        {
+          "key": "nombre_arrendador",
+          "type": "text",
+          "label": "Nombre del arrendador",
+          "required": false,
+          "showWhen": {
+            "field": "tipo_vivienda",
+            "equals": "Alquilada"
+          }
+        },
+        {
+          "key": "telefono_arrendador",
+          "type": "phone",
+          "label": "Teléfono del arrendador",
+          "required": false,
+          "showWhen": {
+            "field": "tipo_vivienda",
+            "equals": "Alquilada"
+          }
+        },
+        {
+          "key": "direccion_notificaciones",
+          "type": "textarea",
+          "label": "Dirección para recibir notificaciones",
+          "required": false,
+          "placeholder": "Según recibo de servicios públicos"
+        },
+        {
+          "key": "servicios_publicos",
+          "type": "select",
+          "label": "Servicios públicos con los que cuenta",
+          "options": [
+            "Todos",
+            "Electricidad",
+            "Agua",
+            "Drenajes",
+            "Teléfono"
+          ],
+          "required": false
+        }
+      ]
+    },
+    {
+      "label": "Inventarios costos y ventas",
+      "campos": [
+        {
+          "label": "Productos",
+          "required": false,
+          "campos": {
+            "key": "productos",
+            "fields": [
+              {
+                "key": "producto",
+                "type": "text",
+                "label": "Producto",
+                "required": false
+              },
+              {
+                "key": "unidad_medida",
+                "type": "text",
+                "label": "Unidad de medida",
+                "required": false
+              },
+              {
+                "key": "unidades_verificadas",
+                "type": "number",
+                "label": "Unidades verificadas",
+                "required": true
+              },
+              {
+                "key": "unidades_vendidas",
+                "type": "number",
+                "label": "Unidades vendidas",
+                "required": true
+              },
+              {
+                "key": "costo_unitario",
+                "type": "currency",
+                "label": "Cuotas pactadas",
+                "thousandSeparator": true,
+                "required": true
+              },
+              {
+                "key": "costo_venta_toal",
+                "type": "currency",
+                "formula": "unidades_vendidas * costo_unitario",
+                "label": "Costo de ventas total",
+                "thousandSeparator": true,
+                "readOnly": true,
+                "calculated": true
+              },
+              {
+                "key": "precio_venta",
+                "type": "currency",
+                "label": "Precio de venta",
+                "thousandSeparator": true,
+                "required": true
+              },
+              {
+                "key": "precio_venta_toal",
+                "type": "currency",
+                "formula": "unidades_vendidas * precio_venta",
+                "label": "Costo de ventas total",
+                "thousandSeparator": true,
+                "readOnly": true,
+                "calculated": true
+              },
+              {
+                "key": "estimacion_inventario",
+                "type": "currency",
+                "formula": "unidades_verificadas * costo_unitario",
+                "label": "Estimación inventario",
+                "thousandSeparator": true,
+                "readOnly": true,
+                "calculated": true
+              }
+            ]
+          }
+        },
+        {
+          "key": "costo_unitario_total",
+          "type": "currency",
+          "formula": "SUM(productos.costo_unitario)",
+          "thousandSeparator": true,
+          "readOnly": true,
+          "calculated": true,
+          "label": "Costo Unitario Total"
+        },
+        {
+          "key": "costo_venta_total_sum",
+          "type": "currency",
+          "formula": "SUM(productos.costo_venta_total)",
+          "thousandSeparator": true,
+          "readOnly": true,
+          "calculated": true,
+          "label": "Costo de venta total sumado"
+        },
+        {
+          "key": "precio_venta_sum",
+          "type": "currency",
+          "formula": "SUM(productos.precio_venta)",
+          "thousandSeparator": true,
+          "readOnly": true,
+          "calculated": true,
+          "label": "Precio de venta sumado"
+        },
+        {
+          "key": "precio_venta_total_sum",
+          "type": "currency",
+          "formula": "SUM(productos.precio_venta_total)",
+          "thousandSeparator": true,
+          "readOnly": true,
+          "calculated": true,
+          "label": "Precio de venta total sumado"
+        },
+        {
+          "key": "estimación_inventario_total",
+          "type": "currency",
+          "formula": "SUM(productos.estimacion_inventario)",
+          "thousandSeparator": true,
+          "readOnly": true,
+          "calculated": true,
+          "label": "Estimación de total"
+        }
+      ]
+    },
+    {
+      "label": "Deudas Familiares y del Negocio",
+      "campos": [
+        {
+          "key": "deudas",
+          "type": "repeatable",
+          "label": "Lista de deudas",
+          "required": false,
+          "campos": {
+            "key": "deuda",
+            "fields": [
+              {
+                "key": "acreedor",
+                "type": "text",
+                "label": "Acreedor",
+                "required": true
+              },
+              {
+                "key": "tipo",
+                "type": "select",
+                "label": "Familiar / Negocio",
+                "options": [
+                  "Familiar",
+                  "Negocio"
+                ],
+                "required": true
+              },
+              {
+                "key": "saldo_vigente",
+                "type": "currency",
+                "label": "Saldo vigente (Q.)",
+                "thousandSeparator": true,
+                "required": true
+              },
+              {
+                "key": "monto_cuota",
+                "type": "currency",
+                "label": "Monto cuota (Q.)",
+                "thousandSeparator": true,
+                "required": true
+              },
+              {
+                "key": "cuotas_pactadas",
+                "type": "number",
+                "label": "Cuotas pactadas",
+                "required": true
+              },
+              {
+                "key": "cuotas_pendientes",
+                "type": "number",
+                "label": "Cuotas pendientes",
+                "required": true
+              },
+              {
+                "key": "destino",
+                "type": "text",
+                "label": "Destino",
+                "required": true
+              }
+            ]
+          }
+        },
+        {
+          "key": "desea_agregar_mas_deudas",
+          "type": "select",
+          "label": "¿Desea agregar más deudas?",
+          "options": [
+            "Si",
+            "No"
+          ],
+          "required": false
+        },
+        {
+          "key": "total_saldo_vigente",
+          "type": "currency",
+          "formula": "SUM(deudas.saldo_vigente)",
+          "label": "Total Saldo Vigente (Q.)",
+          "thousandSeparator": true,
+          "required": false
+        },
+        {
+          "key": "total_monto_cuota",
+          "type": "currency",
+          "formula": "SUM(deudas.monto_cuota)",
+          "label": "Total Monto Cuota mensual (Q.)",
+          "currency": "GTQ",
+          "readonly": true,
+          "calculated": true,
+          "thousandSeparator": true
+        },
+        {
+          "key": "total_cuotas_pactadas",
+          "type": "currency",
+          "formula": "SUM(deudas.cuotas_pactadas)",
+          "label": "Total cuotas pactadas",
+          "required": false,
+          "readonly": true,
+          "calculated": true
+        },
+        {
+          "key": "total_cuotas_pendientes",
+          "type": "currency",
+          "formula": "SUM(deudas.cuotas_pendientes)",
+          "label": "Total cuotas pendientes",
+          "required": false,
+          "readonly": true,
+          "calculated": true
+        }
+      ]
+    },
+    {
+      "label": "Datos del Cónyuge (Solo para montos mayores a Q80,000)",
+      "campos": [
+        {
+          "key": "conyuge_nombre_completo",
+          "type": "text",
+          "label": "Nombre completo del cónyuge",
+          "required": false
+        },
+        {
+          "key": "conyuge_dpi",
+          "type": "text",
+          "label": "Número de DPI del cónyuge",
+          "helpText": "Se puede escanear la cédula para auto-llenar los datos",
+          "required": false
+        },
+        {
+          "key": "conyuge_telefono",
+          "type": "phone",
+          "label": "Teléfono del cónyuge",
+          "required": false
+        },
+        {
+          "key": "conyuge_profesion_oficio",
+          "type": "text",
+          "label": "Profesión u oficio del cónyuge",
+          "required": false
+        },
+        {
+          "key": "conyuge_actividad_economica",
+          "type": "text",
+          "label": "Actividad económica del cónyuge",
+          "required": false
+        },
+        {
+          "key": "conyuge_descripcion_negocio",
+          "type": "textarea",
+          "label": "Descripción del negocio del cónyuge",
+          "required": false
+        },
+        {
+          "key": "foto_cedula_conyuge",
+          "type": "file",
+          "label": "Foto de la cédula del cónyuge (opcional para auto-llenar)",
+          "accept": "image/*",
+          "required": false
+        }
+      ],
+      "conditional": {
+        "field": "estado_civil",
+        "values": [
+          "Casado",
+          "Union libre"
+        ],
+        "operator": "in"
+      }
+    },
+    {
+      "label": "Información del Negocio",
+      "campos": [
+        {
+          "key": "tiene_negocio",
+          "type": "select",
+          "label": "¿Tiene un negocio?",
+          "options": [
+            "Si",
+            "No"
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "label": "Datos del Negocio",
+      "campos": [
+        {
+          "key": "nombre_negocio",
+          "type": "text",
+          "label": "Nombre del negocio (comercial)",
+          "required": false,
+          "autoLoadFrom": "cliente_id.nombre_negocio"
+        },
+        {
+          "key": "razon_social",
+          "type": "text",
+          "label": "Razón social",
+          "required": false,
+          "autoLoadFrom": "cliente_id.razon_social"
+        },
+        {
+          "key": "patente_comercio",
+          "type": "text",
+          "label": "Patente de comercio",
+          "required": false,
+          "autoLoadFrom": "cliente_id.patente_comercio"
+        },
+        {
+          "key": "nit_empresa",
+          "type": "text",
+          "label": "NIT empresa",
+          "required": false,
+          "autoLoadFrom": "cliente_id.nit_empresa"
+        },
+        {
+          "key": "tipo_direccion_negocio",
+          "type": "select",
+          "label": "Tipo de dirección del negocio",
+          "options": [
+            "Rural",
+            "Urbana",
+            "Peri urbana"
+          ],
+          "required": false
+        },
+        {
+          "key": "direccion_negocio",
+          "type": "textarea",
+          "label": "Dirección exacta del negocio",
+          "required": false,
+          "autoLoadFrom": "cliente_id.direccion_negocio"
+        },
+        {
+          "key": "telefono_negocio",
+          "type": "phone",
+          "label": "Teléfono del negocio",
+          "required": false
+        },
+        {
+          "key": "antiguedad_negocio",
+          "type": "number",
+          "label": "Antigüedad del negocio (años)",
+          "required": false,
+          "autoLoadFrom": "cliente_id.antiguedad_negocio"
+        },
+        {
+          "key": "fecha_inicio_operaciones",
+          "type": "date",
+          "label": "Fecha inicio operaciones",
+          "required": false
+        },
+        {
+          "key": "tipo_local",
+          "type": "select",
+          "label": "El local del negocio es",
+          "options": [
+            "Propio",
+            "Pagándolo",
+            "Alquilado",
+            "Familiar"
+          ],
+          "required": false
+        },
+        {
+          "key": "nombre_arrendador_negocio",
+          "type": "text",
+          "label": "Nombre del arrendador",
+          "required": false,
+          "showWhen": {
+            "field": "tipo_local",
+            "equals": "Alquilado"
+          }
+        },
+        {
+          "key": "telefono_arrendador_negocio",
+          "type": "phone",
+          "label": "Teléfono del arrendador",
+          "required": false,
+          "showWhen": {
+            "field": "tipo_local",
+            "equals": "Alquilado"
+          }
+        },
+        {
+          "key": "sector_economico",
+          "type": "select",
+          "label": "Sector económico",
+          "options": [
+            "Comercio",
+            "Servicio",
+            "Agrícola",
+            "Ganadería",
+            "Producción",
+            "Construcción",
+            "Transporte",
+            "Turismo",
+            "Tecnología",
+            "Otro"
+          ],
+          "required": false
+        },
+        {
+          "key": "otro_sector",
+          "type": "text",
+          "label": "Especifique otro sector económico",
+          "required": false,
+          "showWhen": {
+            "field": "sector_economico",
+            "equals": "Otro"
+          }
+        },
+        {
+          "key": "actividad_economica",
+          "type": "text",
+          "label": "Actividad económica",
+          "required": false
+        },
+        {
+          "key": "descripcion_negocio",
+          "type": "textarea",
+          "label": "Descripción del negocio",
+          "required": false
+        }
+      ],
+      "conditional": {
+        "field": "tiene_negocio",
+        "equals": "Si"
+      }
+    },
+    {
+      "label": "Ingresos y Gastos",
+      "campos": [
+        {
+          "key": "frecuencia_compras",
+          "type": "select",
+          "label": "Frecuencia de compras",
+          "options": [
+            "Diaria",
+            "Semanal",
+            "Quincenal",
+            "Mensual"
+          ],
+          "required": false
+        },
+        {
+          "key": "compras_mensuales",
+          "type": "currency",
+          "label": "Compras mensuales (Q.)",
+          "currency": "GTQ",
+          "required": false
+        },
+        {
+          "key": "numero_compras_mes",
+          "type": "number",
+          "label": "Número de compras al mes",
+          "required": false
+        },
+        {
+          "key": "frecuencia_ventas",
+          "type": "select",
+          "label": "Frecuencia de ventas",
+          "options": [
+            "Diaria",
+            "Semanal",
+            "Quincenal",
+            "Mensual"
+          ],
+          "required": false
+        },
+        {
+          "key": "ventas_mensuales",
+          "type": "currency",
+          "label": "Ventas mensuales (Q.)",
+          "currency": "GTQ",
+          "required": false
+        },
+        {
+          "key": "detalle_ventas",
+          "type": "textarea",
+          "label": "Detalle de las ventas",
+          "required": false
+        },
+        {
+          "key": "ingresos_negocio_mensuales",
+          "type": "currency",
+          "label": "Ingresos del negocio mensuales (Q.)",
+          "currency": "GTQ",
+          "required": false
+        },
+        {
+          "key": "gastos_negocio_mensuales",
+          "type": "currency",
+          "label": "Gastos del negocio mensuales (Q.)",
+          "currency": "GTQ",
+          "required": false
+        },
+        {
+          "key": "ganancia_neta_negocio",
+          "type": "currency",
+          "label": "Ganancia neta del negocio (Q.)",
+          "formula": "ingresos_negocio_mensuales - gastos_negocio_mensuales",
+          "currency": "GTQ",
+          "readonly": true,
+          "calculated": true
+        },
+        {
+          "key": "gastos_familiares_mensuales",
+          "type": "currency",
+          "label": "Gastos familiares mensuales (Q.)",
+          "currency": "GTQ",
+          "required": true
+        },
+        {
+          "key": "excedente_mensual",
+          "type": "currency",
+          "label": "Excedente mensual (Q.)",
+          "formula": "ganancia_neta_negocio - gastos_familiares_mensuales",
+          "currency": "GTQ",
+          "readonly": true,
+          "calculated": true
+        }
+      ],
+      "conditional": {
+        "field": "tiene_negocio",
+        "equals": "Si"
+      }
+    },
+    {
+      "label": "Inventario y Ventas (Hasta Q80,000)",
+      "campos": [
+        {
+          "key": "inventario_total",
+          "type": "currency",
+          "label": "Inventario total verificada (Q.)",
+          "currency": "GTQ",
+          "required": true
+        },
+        {
+          "key": "costo_ventas_total",
+          "type": "currency",
+          "label": "Costo de ventas total (Q.)",
+          "currency": "GTQ",
+          "required": true
+        },
+        {
+          "key": "precio_ventas_total",
+          "type": "currency",
+          "label": "Precio de ventas total (Q.)",
+          "currency": "GTQ",
+          "required": true
+        },
+        {
+          "key": "productos_inventario",
+          "max": 8,
+          "min": 1,
+          "type": "repeatable",
+          "label": "Productos de mayor movimiento (8 productos)",
+          "fields": [
+            {
+              "key": "producto",
+              "type": "text",
+              "label": "Producto / Servicio",
+              "required": true
+            },
+            {
+              "key": "unidad_medida",
+              "type": "text",
+              "label": "Unidad Medida",
+              "required": true
+            },
+            {
+              "key": "unidades_verificadas",
+              "type": "number",
+              "label": "Unidades Verificadas",
+              "required": true
+            },
+            {
+              "key": "unidades_vendidas",
+              "type": "number",
+              "label": "Unidades Vendidas",
+              "required": true
+            },
+            {
+              "key": "costo_unitario",
+              "type": "currency",
+              "label": "Costo Unitario (Q.)",
+              "currency": "GTQ",
+              "required": true
+            },
+            {
+              "key": "costo_ventas_total_item",
+              "type": "currency",
+              "label": "Costo de Ventas Total (Q.)",
+              "formula": "unidades_vendidas * costo_unitario",
+              "currency": "GTQ",
+              "readonly": true,
+              "calculated": true
+            },
+            {
+              "key": "precio_venta",
+              "type": "currency",
+              "label": "Precio de Venta (Q.)",
+              "currency": "GTQ",
+              "required": true
+            },
+            {
+              "key": "precio_venta_total_item",
+              "type": "currency",
+              "label": "Precio de Venta Total (Q.)",
+              "formula": "unidades_vendidas * precio_venta",
+              "currency": "GTQ",
+              "readonly": true,
+              "calculated": true
+            },
+            {
+              "key": "estimacion_inventario_item",
+              "type": "currency",
+              "label": "Estimación Inventario (Q.)",
+              "formula": "unidades_verificadas * costo_unitario",
+              "currency": "GTQ",
+              "readonly": true,
+              "calculated": true
+            }
+          ]
+        }
+      ],
+      "conditional": {
+        "field": "monto_solicitado",
+        "value": 80000,
+        "operator": "<="
+      }
+    },
+    {
+      "label": "Inventario y Ventas (Mayor a Q80,000)",
+      "campos": [
+        {
+          "key": "inventario_total",
+          "type": "currency",
+          "label": "Inventario total verificada (Q.)",
+          "currency": "GTQ",
+          "required": true
+        },
+        {
+          "key": "costo_ventas_total",
+          "type": "currency",
+          "label": "Costo de ventas total (Q.)",
+          "currency": "GTQ",
+          "required": true
+        },
+        {
+          "key": "precio_ventas_total",
+          "type": "currency",
+          "label": "Precio de ventas total (Q.)",
+          "currency": "GTQ",
+          "required": true
+        },
+        {
+          "key": "productos_inventario",
+          "max": 8,
+          "min": 1,
+          "type": "repeatable",
+          "label": "Productos de mayor movimiento (8 productos)",
+          "fields": [
+            {
+              "key": "producto",
+              "type": "text",
+              "label": "Producto / Servicio",
+              "required": true
+            },
+            {
+              "key": "unidad_medida",
+              "type": "text",
+              "label": "Unidad Medida",
+              "required": true
+            },
+            {
+              "key": "unidades_verificadas",
+              "type": "number",
+              "label": "Unidades Verificadas",
+              "required": true
+            },
+            {
+              "key": "unidades_vendidas",
+              "type": "number",
+              "label": "Unidades Vendidas",
+              "required": true
+            },
+            {
+              "key": "costo_unitario",
+              "type": "currency",
+              "label": "Costo Unitario (Q.)",
+              "currency": "GTQ",
+              "required": true
+            },
+            {
+              "key": "costo_ventas_total_item",
+              "type": "currency",
+              "label": "Costo de Ventas Total (Q.)",
+              "formula": "unidades_vendidas * costo_unitario",
+              "currency": "GTQ",
+              "readonly": true,
+              "calculated": true
+            },
+            {
+              "key": "precio_venta",
+              "type": "currency",
+              "label": "Precio de Venta (Q.)",
+              "currency": "GTQ",
+              "required": true
+            },
+            {
+              "key": "precio_venta_total_item",
+              "type": "currency",
+              "label": "Precio de Venta Total (Q.)",
+              "formula": "unidades_vendidas * precio_venta",
+              "currency": "GTQ",
+              "readonly": true,
+              "calculated": true
+            },
+            {
+              "key": "estimacion_inventario_item",
+              "type": "currency",
+              "label": "Estimación Inventario (Q.)",
+              "formula": "unidades_verificadas * costo_unitario",
+              "currency": "GTQ",
+              "readonly": true,
+              "calculated": true
+            }
+          ]
+        },
+        {
+          "key": "estacionalidad_ventas",
+          "type": "json",
+          "label": "Estacionalidad mensual de ventas (ENE-DIC)",
+          "required": false,
+          "placeholder": "Ej: { \"ENE\": 5000, \"FEB\": 5200, ... }"
+        },
+        {
+          "key": "ventas_meses_altos",
+          "type": "currency",
+          "label": "Ventas en meses altos (Q.)",
+          "currency": "GTQ",
+          "required": false
+        },
+        {
+          "key": "ventas_meses_bajos",
+          "type": "currency",
+          "label": "Ventas en meses bajos (Q.)",
+          "currency": "GTQ",
+          "required": false
+        }
+      ],
+      "conditional": {
+        "field": "monto_solicitado",
+        "value": 80000,
+        "operator": ">"
+      }
+    },
+    {
+      "label": "Activos corrientes",
+      "campos": [
+        {
+          "key": "activo_caja",
+          "type": "currency",
+          "label": "Caja (efectivo que maneja) (Q.)",
+          "thousandSeparator": true,
+          "required": false
+        },
+        {
+          "key": "activo_ahorros",
+          "type": "currency",
+          "label": "Ahorros en bancos o cooperativas (Q.)",
+          "thousandSeparator": true,
+          "required": false
+        },
+        {
+          "key": "activo_cxc_30",
+          "type": "currency",
+          "label": "Cuentas por cobrar en próximos 30 días (Q.)",
+          "thousandSeparator": true,
+          "required": false
+        },
+        {
+          "key": "activo_cxc_mas30",
+          "type": "currency",
+          "label": "Cuentas por cobrar más de 30 días (Q.)",
+          "thousandSeparator": true,
+          "required": false
+        },
+        {
+          "key": "activo_materias_primas",
+          "type": "currency",
+          "label": "Materias primas (Q.)",
+          "thousandSeparator": true,
+          "required": false
+        },
+        {
+          "key": "activo_mercaderias",
+          "type": "currency",
+          "label": "Mercaderías para la venta (Q.)",
+          "thousandSeparator": true,
+          "required": true
+        },
+        {
+          "key": "activo_otros_circulantes",
+          "type": "currency",
+          "label": "Otros activos circulantes (semovientes) (Q.)",
+          "thousandSeparator": true,
+          "required": true
+        }
+      ]
+    },
+    {
+      "label": "Activos no corrientes",
+      "campos": [
+        {
+          "key": "activo_semovientes",
+          "type": "currency",
+          "label": "Semovientes (Q.)",
+          "thousandSeparator": true,
+          "required": false
+        },
+        {
+          "key": "activo_menaje",
+          "type": "currency",
+          "label": "Menaje de casa (Q.)",
+          "thousandSeparator": true,
+          "required": false
+        },
+        {
+          "key": "activo_mobiliario",
+          "type": "currency",
+          "label": "Mobiliario y equipo (Q.)",
+          "thousandSeparator": true,
+          "required": false
+        },
+        {
+          "key": "activo_maquinaria",
+          "type": "currency",
+          "label": "Maquinaria (Q.)",
+          "thousandSeparator": true,
+          "required": false
+        },
+        {
+          "key": "activo_vehiculos",
+          "type": "currency",
+          "label": "Vehículos (Q.)",
+          "thousandSeparator": true,
+          "required": false
+        },
+        {
+          "key": "activo_casa",
+          "type": "currency",
+          "label": "Casa (Q.)",
+          "thousandSeparator": true,
+          "required": false
+        },
+        {
+          "key": "activo_otros_fijos",
+          "type": "currency",
+          "label": "Otros Activos Fijos (Q.)",
+          "thousandSeparator": true,
+          "required": false
+        }
+      ]
+    },
+    {
+      "label": "Pasivo corriente",
+      "campos": [
+        {
+          "key": "pasivo_proveedores",
+          "type": "currency",
+          "label": "Saldos adeudados con proveedores (corto plazo) (Q.)",
+          "thousandSeparator": true,
+          "required": false
+        },
+        {
+          "key": "pasivo_prestamistas",
+          "type": "currency",
+          "label": "Saldos adeudados con prestamistas (corto plazo) (Q.)",
+          "thousandSeparator": true,
+          "required": false
+        },
+        {
+          "key": "pasivo_bancos_cp",
+          "type": "currency",
+          "label": "Saldos a capital bancos (<12 meses) (Q.)",
+          "thousandSeparator": true,
+          "required": false
+        },
+        {
+          "key": "pasivo_tarjetas",
+          "type": "currency",
+          "label": "Saldos tarjetas de crédito (Q.)",
+          "thousandSeparator": true,
+          "required": true
+        },
+        {
+          "key": "pasivo_imfs_cp",
+          "type": "currency",
+          "label": "Saldos a capital IMFs (<12 meses) (Q.)",
+          "thousandSeparator": true,
+          "required": false
+        },
+        {
+          "key": "pasivo_otros_cp",
+          "type": "currency",
+          "label": "Otros saldos con menos de 12 meses (Q.)",
+          "thousandSeparator": true,
+          "required": false
+        }
+      ]
+    },
+    {
+      "label": "Pasivo  no corriente",
+      "campos": [
+        {
+          "key": "pasivo_proveedores_lp",
+          "type": "currency",
+          "label": "Saldos adeudados con proveedores (>12 meses) (Q.)",
+          "thousandSeparator": true,
+          "required": false
+        },
+        {
+          "key": "pasivo_prestamistas_lp",
+          "type": "currency",
+          "label": "Saldos adeudados con prestamistas (>12 meses) (Q.)",
+          "thousandSeparator": true,
+          "required": false
+        },
+        {
+          "key": "pasivo_bancos_lp",
+          "type": "currency",
+          "label": "Saldos a capital bancos (>12 meses) (Q.)",
+          "thousandSeparator": true,
+          "required": false
+        },
+        {
+          "key": "pasivo_imfs_lp",
+          "type": "currency",
+          "label": "Saldos a capital IMFs (>12 meses) (Q.)",
+          "thousandSeparator": true,
+          "required": false
+        }
+      ]
+    },
+    {
+      "label": "Balance",
+      "campos": [
+        {
+          "key": "total_activo_corriente",
+          "type": "currency",
+          "label": "Total de activos corrientes (Q.)",
+          "formula": "activo_caja + activo_ahorros + activo_cxc_30 + activo_cxc_mas30 + activo_materias_primas + activo_mercaderias + activo_otros_circulantes",
+          "thousandSeparator": true,
+          "readonly": true,
+          "calculated": true
+        },
+        {
+          "key": "total_activo_no_corriente",
+          "type": "currency",
+          "label": "Total de activos no corrientes (Q.)",
+          "formula": "activo_semovientes + activo_menaje + activo_mobiliario + activo_maquinaria + activo_vehiculos + activo_casa + activo_otros_fijos",
+          "thousandSeparator": true,
+          "calculated": true
+        },
+        {
+          "key": "total_activos",
+          "type": "currency",
+          "label": "TOTAL DE ACTIVOS (Q.)",
+          "formula": "total_activo_corriente + total_activo_no_corriente",
+          "readonly": true,
+          "calculated": true,
+          "thousandSeparator": true
+        },
+        {
+          "key": "total_pasivo_no_corriente",
+          "type": "currency",
+          "label": "Total de pasivo no corriente (Q.)",
+          "formula": "pasivo_proveedores_lp + pasivo_prestamistas_lp + pasivo_bancos_lp + pasivo_imfs_lp",
+          "thousandSeparator": true,
+          "readonly": true,
+          "calculated": true
+        },
+        {
+          "key": "total_pasivo_corriente",
+          "type": "currency",
+          "label": "Total de pasivo corriente (Q.)",
+          "formula": "pasivo_proveedores + pasivo_prestamistas + pasivo_bancos_cp + pasivo_tarjetas + pasivo_imfs_cp + pasivo_otros_cp",
+          "thousandSeparator": true,
+          "readonly": true,
+          "calculated": true
+        },
+        {
+          "key": "total_pasivos",
+          "type": "currency",
+          "label": "TOTAL DE PASIVOS (Q.)",
+          "formula": "total_pasivo_corriente + total_pasivo_no_corriente",
+          "currency": "GTQ",
+          "readonly": true,
+          "calculated": true
+        },
+        {
+          "key": "patrimonio_neto",
+          "type": "currency",
+          "label": "Patrimonio neto (Capital) (Q.)",
+          "formula": "total_activos - total_pasivos",
+          "currency": "GTQ",
+          "readonly": true,
+          "calculated": true
+        },
+        {
+          "key": "pasivo_mas_capital",
+          "type": "currency",
+          "label": "PASIVO + CAPITAL (Q.)",
+          "formula": "total_pasivos + patrimonio_neto",
+          "currency": "GTQ",
+          "readonly": true,
+          "calculated": true
+        },
+        {
+          "key": "patrimonio_neto",
+          "type": "currency",
+          "label": "Patrimonio neto (Capital) (Q.)",
+          "formula": "total_activos - total_pasivos",
+          "currency": "GTQ",
+          "readonly": true,
+          "calculated": true
+        },
+        {
+          "key": "pasivo_mas_capital",
+          "type": "currency",
+          "label": "PASIVO + CAPITAL (Q.)",
+          "formula": "total_pasivos + patrimonio_neto",
+          "currency": "GTQ",
+          "readonly": true,
+          "calculated": true
+        }
+      ]
+    },
+    {
+      "label": "Tipo de Garantía",
+      "campos": [
+        {
+          "key": "tipo_garantia",
+          "type": "select",
+          "label": "Tipo de garantía ofrecida",
+          "options": [
+            "Sin garantía",
+            "Un fiador",
+            "Dos fiadores",
+            "Fiador moral",
+            "Prendaria",
+            "Vehículo",
+            "Derechos de posesión",
+            "Hipoteca"
+          ],
+          "required": true
+        },
+        {
+          "key": "garantia_prendaria_vehiculo",
+          "type": "text",
+          "label": "Vehículo en garantía",
+          "required": false,
+          "showWhen": {
+            "field": "tipo_garantia",
+            "equals": "Prendaria"
+          }
+        },
+        {
+          "key": "garantia_prendaria_placa",
+          "type": "text",
+          "label": "Placas del vehículo",
+          "required": false,
+          "showWhen": {
+            "field": "tipo_garantia",
+            "equals": "Prendaria"
+          }
+        },
+        {
+          "key": "garantia_prendaria_valor",
+          "type": "currency",
+          "label": "Valor comercial del vehículo (Q.)",
+          "currency": "GTQ",
+          "required": false,
+          "showWhen": {
+            "field": "tipo_garantia",
+            "equals": "Prendaria"
+          }
+        },
+        {
+          "key": "garantia_hipoteca_finca",
+          "type": "text",
+          "label": "Finca",
+          "required": false,
+          "showWhen": {
+            "field": "tipo_garantia",
+            "equals": "Hipoteca"
+          }
+        },
+        {
+          "key": "garantia_hipoteca_folio",
+          "type": "text",
+          "label": "Folio",
+          "required": false,
+          "showWhen": {
+            "field": "tipo_garantia",
+            "equals": "Hipoteca"
+          }
+        },
+        {
+          "key": "garantia_hipoteca_libro",
+          "type": "text",
+          "label": "Libro",
+          "required": false,
+          "showWhen": {
+            "field": "tipo_garantia",
+            "equals": "Hipoteca"
+          }
+        },
+        {
+          "key": "garantia_hipoteca_departamento",
+          "type": "text",
+          "label": "Departamento de la hipoteca",
+          "required": false,
+          "showWhen": {
+            "field": "tipo_garantia",
+            "equals": "Hipoteca"
+          }
+        },
+        {
+          "key": "garantia_valor",
+          "type": "currency",
+          "label": "Valor de la garantía según avalúo (Q.)",
+          "currency": "GTQ",
+          "required": false
+        },
+        {
+          "key": "ltv",
+          "type": "percentage",
+          "label": "LTV (Loan to Value)",
+          "formula": "(monto_solicitado / garantia_valor) * 100",
+          "readonly": true,
+          "required": false,
+          "calculated": true
+        },
+        {
+          "key": "propietario_garantia",
+          "type": "text",
+          "label": "Propietario de la garantía",
+          "required": false
+        },
+        {
+          "key": "esposo_propietario_garantia",
+          "type": "select",
+          "label": "Esposo es propietario de la garantía",
+          "options": [
+            "Si",
+            "No"
+          ],
+          "required": false,
+          "showWhen": {
+            "field": "tipo_garantia",
+            "value": "Hipoteca",
+            "operator": "eq"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Referencias Personales y Familiares",
+      "campos": [
+        {
+          "key": "referencias",
+          "max": 3,
+          "min": 1,
+          "type": "repeatable",
+          "label": "Referencias personales",
+          "fields": [
+            {
+              "key": "nombre_completo_referencia",
+              "type": "text",
+              "label": "Nombre completo",
+              "required": true
+            },
+            {
+              "key": "telefono_referencia",
+              "type": "phone",
+              "label": "Teléfono",
+              "required": true
+            },
+            {
+              "key": "parentesco_referencia",
+              "type": "select",
+              "label": "Parentesco",
+              "options": [
+                "Familiar",
+                "Personal",
+                "Vecino"
+              ],
+              "required": true
+            },
+            {
+              "key": "direccion_referencia",
+              "type": "textarea",
+              "label": "Dirección",
+              "required": false
+            },
+            {
+              "key": "comentarios_referencia",
+              "type": "textarea",
+              "label": "Comentarios",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "desea_agregar_mas_referencias",
+          "type": "select",
+          "label": "¿Desea agregar más referencias?",
+          "options": [
+            "Si",
+            "No"
+          ],
+          "required": false
+        }
+      ]
+    },
+    {
+      "label": "Datos del Fiador (Codeudor)",
+      "campos": [
+        {
+          "key": "tiene_fiador",
+          "type": "select",
+          "label": "¿Tendrá fiador?",
+          "options": [
+            "Si",
+            "No"
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "label": "Datos del Fiador - Completo",
+      "campos": [
+        {
+          "key": "fiador_primer_nombre",
+          "type": "text",
+          "label": "Primer nombre",
+          "required": true
+        },
+        {
+          "key": "fiador_segundo_nombre",
+          "type": "text",
+          "label": "Segundo nombre",
+          "required": false
+        },
+        {
+          "key": "fiador_tercer_nombre",
+          "type": "text",
+          "label": "Tercer nombre",
+          "required": false
+        },
+        {
+          "key": "fiador_primer_apellido",
+          "type": "text",
+          "label": "Primer apellido",
+          "required": true
+        },
+        {
+          "key": "fiador_segundo_apellido",
+          "type": "text",
+          "label": "Segundo apellido",
+          "required": true
+        },
+        {
+          "key": "fiador_apellido_casada",
+          "type": "text",
+          "label": "Apellido de casada",
+          "required": false
+        },
+        {
+          "key": "fiador_fecha_nacimiento",
+          "type": "date",
+          "label": "Fecha de nacimiento",
+          "required": true
+        },
+        {
+          "key": "fiador_edad",
+          "type": "number",
+          "label": "Edad",
+          "formula": "DATEDIF(fiador_fecha_nacimiento, TODAY(), 'Y')",
+          "readonly": true,
+          "required": false,
+          "calculated": true
+        },
+        {
+          "key": "fiador_nit",
+          "type": "text",
+          "label": "Número de NIT",
+          "required": false
+        },
+        {
+          "key": "fiador_dpi",
+          "type": "text",
+          "label": "Número de DPI",
+          "required": true,
+          "validation": {
+            "regex": "^[0-9]{13}$"
+          }
+        },
+        {
+          "key": "fiador_fecha_vencimiento_dpi",
+          "type": "date",
+          "label": "Fecha de vencimiento del DPI",
+          "required": true
+        },
+        {
+          "key": "fiador_direccion",
+          "type": "textarea",
+          "label": "Dirección para recibir notificaciones",
+          "required": true
+        },
+        {
+          "key": "fiador_telefono",
+          "type": "phone",
+          "label": "Teléfono",
+          "required": true
+        },
+        {
+          "key": "fiador_genero",
+          "type": "select",
+          "label": "Género",
+          "options": [
+            "Mujer",
+            "Hombre"
+          ],
+          "required": true
+        },
+        {
+          "key": "fiador_estado_civil",
+          "type": "select",
+          "label": "Estado civil",
+          "options": [
+            "Soltero",
+            "Casado",
+            "Unión libre",
+            "Divorciado",
+            "Viudo"
+          ],
+          "required": true
+        },
+        {
+          "key": "fiador_nivel_escolaridad",
+          "type": "select",
+          "label": "Nivel de escolaridad",
+          "options": [
+            "Ninguno",
+            "Primaria",
+            "Básicos",
+            "Diversificado",
+            "Técnico",
+            "Universidad",
+            "Postgrado",
+            "Otros"
+          ],
+          "required": false
+        },
+        {
+          "key": "fiador_lee",
+          "type": "select",
+          "label": "¿Lee?",
+          "options": [
+            "Si",
+            "No"
+          ],
+          "required": true
+        },
+        {
+          "key": "fiador_escribe",
+          "type": "select",
+          "label": "¿Escribe?",
+          "options": [
+            "Si",
+            "No"
+          ],
+          "required": true
+        },
+        {
+          "key": "fiador_es_asalariado",
+          "type": "select",
+          "label": "¿Es asalariado?",
+          "options": [
+            "Si",
+            "No"
+          ],
+          "required": true
+        },
+        {
+          "key": "fiador_empresa",
+          "type": "text",
+          "label": "Nombre de la empresa",
+          "required": false,
+          "showWhen": {
+            "field": "fiador_es_asalariado",
+            "equals": "Si"
+          }
+        },
+        {
+          "key": "fiador_puesto",
+          "type": "text",
+          "label": "Puesto que desempeña",
+          "required": false,
+          "showWhen": {
+            "field": "fiador_es_asalariado",
+            "equals": "Si"
+          }
+        },
+        {
+          "key": "fiador_fecha_ingreso",
+          "type": "date",
+          "label": "Fecha de ingreso",
+          "required": false,
+          "showWhen": {
+            "field": "fiador_es_asalariado",
+            "equals": "Si"
+          }
+        },
+        {
+          "key": "fiador_telefono_empresa",
+          "type": "phone",
+          "label": "Teléfono empresa",
+          "required": false,
+          "showWhen": {
+            "field": "fiador_es_asalariado",
+            "equals": "Si"
+          }
+        },
+        {
+          "key": "fiador_sueldo_mensual",
+          "type": "currency",
+          "label": "Sueldo mensual (Q.)",
+          "currency": "GTQ",
+          "required": false,
+          "showWhen": {
+            "field": "fiador_es_asalariado",
+            "equals": "Si"
+          }
+        },
+        {
+          "key": "fiador_propietario_negocio",
+          "type": "select",
+          "label": "¿Propietario de negocio?",
+          "options": [
+            "Si",
+            "No"
+          ],
+          "required": true
+        },
+        {
+          "key": "fiador_nombre_negocio",
+          "type": "text",
+          "label": "Nombre del negocio",
+          "required": false,
+          "showWhen": {
+            "field": "fiador_propietario_negocio",
+            "equals": "Si"
+          }
+        },
+        {
+          "key": "fiador_actividad_economica",
+          "type": "text",
+          "label": "Actividad económica",
+          "required": false,
+          "showWhen": {
+            "field": "fiador_propietario_negocio",
+            "equals": "Si"
+          }
+        },
+        {
+          "key": "fiador_antiguedad_negocio",
+          "type": "number",
+          "label": "Años operando",
+          "required": false,
+          "showWhen": {
+            "field": "fiador_propietario_negocio",
+            "equals": "Si"
+          }
+        },
+        {
+          "key": "fiador_telefono_negocio",
+          "type": "phone",
+          "label": "Teléfono del negocio",
+          "required": false,
+          "showWhen": {
+            "field": "fiador_propietario_negocio",
+            "equals": "Si"
+          }
+        },
+        {
+          "key": "fiador_ventas_mensuales",
+          "type": "currency",
+          "label": "Ventas mensuales (Q.)",
+          "currency": "GTQ",
+          "required": false,
+          "showWhen": {
+            "field": "fiador_propietario_negocio",
+            "equals": "Si"
+          }
+        },
+        {
+          "key": "fiador_ingresos_brutos",
+          "type": "currency",
+          "label": "Ingresos brutos mensuales (Q.)",
+          "currency": "GTQ",
+          "required": true
+        },
+        {
+          "key": "fiador_relacion",
+          "type": "text",
+          "label": "Relación del fiador con solicitante",
+          "required": true
+        },
+        {
+          "key": "segundo_fiador_primer_nombre",
+          "type": "text",
+          "label": "Segundo fiador - Primer nombre",
+          "required": false
+        },
+        {
+          "key": "segundo_fiador_segundo_nombre",
+          "type": "text",
+          "label": "Segundo fiador - Segundo nombre",
+          "required": false
+        },
+        {
+          "key": "segundo_fiador_primer_apellido",
+          "type": "text",
+          "label": "Segundo fiador - Primer apellido",
+          "required": false
+        },
+        {
+          "key": "segundo_fiador_telefono",
+          "type": "phone",
+          "label": "Segundo fiador - Teléfono",
+          "required": false
+        },
+        {
+          "key": "segundo_fiador_ingresos_brutos",
+          "type": "currency",
+          "label": "Segundo fiador - Ingresos brutos (Q.)",
+          "currency": "GTQ",
+          "required": false
+        }
+      ],
+      "conditional": {
+        "field": "tiene_fiador",
+        "equals": "Si"
+      }
+    },
+    {
+      "label": "Evaluación Crediticia",
+      "campos": [
+        {
+          "key": "experiencia_banca_comunal",
+          "type": "select",
+          "label": "Experiencia en Banca Comunal",
+          "options": [
+            "Si",
+            "No"
+          ],
+          "required": false
+        },
+        {
+          "key": "consulta_buro",
+          "type": "select",
+          "label": "Consulta Buró",
+          "options": [
+            "Pendiente",
+            "Procede",
+            "No procede"
+          ],
+          "required": true
+        },
+        {
+          "key": "record_crediticio",
+          "type": "select",
+          "label": "Record crediticio",
+          "options": [
+            "Bueno",
+            "Regular",
+            "Malo",
+            "Sin historial"
+          ],
+          "required": false
+        },
+        {
+          "key": "score",
+          "type": "number",
+          "label": "Score crediticio",
+          "hidden": true,
+          "system": true,
+          "required": false
+        },
+        {
+          "key": "analisis_credito",
+          "type": "textarea",
+          "label": "Análisis de crédito",
+          "required": false
+        },
+        {
+          "key": "validacion_automatica",
+          "type": "select",
+          "label": "Validación automática por tipo de monto",
+          "formula": "IF(monto_solicitado > 80000, 'Mayor a Q80,000', 'Menor o igual a Q80,000')",
+          "options": [
+            "Mayor a Q80,000",
+            "Menor o igual a Q80,000"
+          ],
+          "readonly": true,
+          "calculated": true
+        },
+        {
+          "key": "relacion_cuota_excedente",
+          "type": "percentage",
+          "label": "Relación cuota / excedente (RCE)",
+          "readonly": true,
+          "required": false,
+          "calculated": true
+        },
+        {
+          "key": "capacidad_pago",
+          "type": "select",
+          "label": "Capacidad de pago",
+          "options": [
+            "Suficiente",
+            "Limitada",
+            "Insuficiente"
+          ],
+          "required": false
+        },
+        {
+          "key": "ltv_calculo",
+          "type": "percentage",
+          "label": "LTV calculado",
+          "readonly": true,
+          "required": false,
+          "calculated": true
+        },
+        {
+          "key": "comentarios_evaluacion",
+          "type": "textarea",
+          "label": "Comentarios de evaluación",
+          "required": false
+        }
+      ]
+    },
+    {
+      "label": "Documentación Adjunta",
+      "campos": [
+        {
+          "key": "documento_dpi",
+          "type": "file",
+          "label": "Documento de identidad (DPI)",
+          "accept": "image/*,application/pdf",
+          "bucket": "documentos",
+          "system": true,
+          "required": false
+        },
+        {
+          "key": "documento_nit",
+          "type": "file",
+          "label": "NIT",
+          "accept": "image/*,application/pdf",
+          "bucket": "documentos",
+          "system": true,
+          "required": false
+        },
+        {
+          "key": "comprobante_ingresos",
+          "type": "file",
+          "label": "Comprobante de ingresos",
+          "accept": "image/*,application/pdf",
+          "bucket": "documentos",
+          "system": true,
+          "required": false
+        },
+        {
+          "key": "comprobante_domicilio",
+          "type": "file",
+          "label": "Comprobante de domicilio (recibo servicios)",
+          "accept": "image/*,application/pdf",
+          "bucket": "documentos",
+          "system": true,
+          "required": false
+        },
+        {
+          "key": "documento_garantia",
+          "type": "file",
+          "label": "Documentos de garantía",
+          "accept": "image/*,application/pdf",
+          "bucket": "documentos",
+          "system": true,
+          "required": false
+        },
+        {
+          "key": "fotos_negocio",
+          "type": "file",
+          "label": "Fotos del negocio",
+          "accept": "image/*",
+          "bucket": "photos",
+          "system": true,
+          "multiple": true,
+          "required": false
+        },
+        {
+          "key": "fotos_vivienda",
+          "type": "file",
+          "label": "Fotos de la vivienda",
+          "accept": "image/*",
+          "bucket": "photos",
+          "system": true,
+          "multiple": true,
+          "required": false
+        },
+        {
+          "key": "foto_constancia_laboral",
+          "type": "file",
+          "label": "Foto Constancia Laboral",
+          "accept": "image/*,application/pdf",
+          "bucket": "documentos",
+          "system": true,
+          "required": false
+        },
+        {
+          "key": "otros_documentos",
+          "type": "file",
+          "label": "Otros documentos",
+          "accept": "image/*,application/pdf",
+          "bucket": "documentos",
+          "system": true,
+          "multiple": true,
+          "required": false
+        }
+      ]
+    },
+    {
+      "label": "Firmas",
+      "campos": [
+        {
+          "key": "firma_solicitante",
+          "type": "signature",
+          "label": "Firma de la solicitante",
+          "bucket": "firmas",
+          "system": true,
+          "required": false
+        },
+        {
+          "key": "firma_fiador1",
+          "type": "signature",
+          "label": "Firma del fiador 1",
+          "bucket": "firmas",
+          "system": true,
+          "required": false
+        },
+        {
+          "key": "firma_fiador2",
+          "type": "signature",
+          "label": "Firma del fiador 2",
+          "bucket": "firmas",
+          "system": true,
+          "required": false
+        },
+        {
+          "key": "firma_asesor",
+          "type": "signature",
+          "label": "Firma del asesor",
+          "bucket": "firmas",
+          "system": true,
+          "required": false
+        },
+        {
+          "key": "firma_lider_agencia",
+          "type": "signature",
+          "label": "Firma del líder de agencia",
+          "bucket": "firmas",
+          "system": true,
+          "required": false
+        }
+      ]
+    }
+  ]
+}
